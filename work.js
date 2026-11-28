@@ -221,6 +221,46 @@ if (project.title) {
   }
 }
 
+// MOBILE PROJECT NAVIGATION
+
+let hasScrolledDown = false;
+
+function openProject(key, link) {
+    loadProject(key, link);
+
+    // Only apply this behavior on mobile
+    if (window.innerWidth <= 768) {
+        document.body.classList.add("project-open");
+        hasScrolledDown = false;
+    }
+}
+
+// Detect scrolling
+window.addEventListener("scroll", () => {
+
+    if (window.innerWidth > 768) return;
+
+    if (!document.body.classList.contains("project-open")) return;
+
+    // Register that the user has scrolled down
+    if (window.scrollY > 50) {
+        hasScrolledDown = true;
+    }
+
+    // When the user returns to the top, close the project
+    if (window.scrollY <= 10 && hasScrolledDown) {
+
+        document.body.classList.remove("project-open");
+
+        // Clear the current project
+        document.getElementById("gallery").innerHTML = "";
+        document.getElementById("caption").innerHTML = "";
+
+        hasScrolledDown = false;
+    }
+
+});
+
 function getSlugFromHash() {
   const hash = window.location.hash; // e.g. "#/my-son-is-a-soldier"
   if (!hash.startsWith("#/")) return null;

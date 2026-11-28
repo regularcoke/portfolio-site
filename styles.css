@@ -406,7 +406,9 @@ footer{
     .image-wrapper .overlay {
         font-size: medium;
     }
-    
+     body.project-open #worksList {
+    display: none;
+     }
    /* body.index .nav a,
 body.index .list,
 body.index .list a,
