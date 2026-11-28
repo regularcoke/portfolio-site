@@ -310,7 +310,9 @@ footer{
         /* font-size: 40px !important; */
     }
     
-    p, {
+
+    p, #caption h2 {
+
         font-size: 30px !important;
     }
 
