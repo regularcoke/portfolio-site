@@ -973,3 +973,32 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
+let hasScrolledDown = false;
+
+// Detect when the user scrolls
+window.addEventListener("scroll", () => {
+
+    // Mobile only
+    if (window.innerWidth > 1012) return;
+
+    // Only when a project is open
+    if (!document.body.classList.contains("project-open")) return;
+
+    // Check if the user has scrolled down
+    if (window.scrollY > 50) {
+        hasScrolledDown = true;
+    }
+
+    // When they return to the top
+    if (window.scrollY <= 10 && hasScrolledDown) {
+
+        // Show the list again
+        document.body.classList.remove("project-open");
+
+        // Clear the project
+        document.getElementById("gallery").innerHTML = "";
+        document.getElementById("caption").innerHTML = "";
+
+        hasScrolledDown = false;
+    }
+});
